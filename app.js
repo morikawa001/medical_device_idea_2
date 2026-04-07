@@ -633,3 +633,28 @@ function markdownToHtml(md) {
   flushTable();
   return html;
 }
+
+// ============================================================
+//  idea_form_3 からの postMessage 受信（自動貼り付け）
+// ============================================================
+window.addEventListener('message', (event) => {
+  if (!event.data || event.data.type !== 'mit_idea_paste') return;
+  const text = event.data.text;
+  if (!text) return;
+  const ta = document.getElementById('reportInput');
+  if (ta) {
+    ta.value = text;
+    // 文字数カウンタを更新
+    const cc = document.getElementById('charCount');
+    if (cc) cc.textContent = text.length + ' 文字';
+    // 入力エリアまでスクロール
+    ta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    // 分析ボタンをハイライト
+    const btn = document.getElementById('generateBtn');
+    if (btn) {
+      btn.style.animation = 'none';
+      btn.style.boxShadow = '0 0 0 4px rgba(76,175,136,0.4)';
+      setTimeout(() => { btn.style.boxShadow = ''; }, 2000);
+    }
+  }
+});
